@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  # 1. Hizmet: Veritabanımız (PostgreSQL)
+  db:
+    image: postgres:15-alpine     # Alpine sürümleri çok hafiftir (küçük boyutlu)
+    container_name: crypto_db     # Konteynerin adı, yönetirken bu ismi kullanacağız
+    restart: always               # Çökerse otomatik yeniden başlat
+    environment:
+      POSTGRES_USER: user         # Kullanıcı adı
+      POSTGRES_PASSWORD: password # Şifre (Prodüksiyonda asla böyle basit yapma!)
+      POSTGRES_DB: crypto_db      # Oluşacak veritabanı adı
+    ports:
+      - "5432:5432"               # Bilgisayarının 5432 portunu, konteynerin 5432 portuna bağla
+    volumes:
+      - postgres_data:/var/lib/postgresql/data # Veriler kaybolmasın diye hacim (volume) kullanıyoruz
+
+  # 2. Hizmet: Kasamız (HashiCorp Vault)
+  vault:
+    image: vault:1.13.3
+    container_name: crypto_vault
+    ports:
+      - "8200:8200"               # Vault varsayılan olarak 8200 portunda çalışır
+    environment:
+      # DİKKAT: Dev modunda çalıştırıyoruz.
+      # Normalde Vault çok karmaşık ayar ister (Unseal keys vb.)
+      # Dev modu ile tek bir "root" token ile giriş yapabiliriz.
+      VAULT_DEV_ROOT_TOKEN_ID: root
+      VAULT_ADDR: 'http://0.0.0.0:8200'
+    cap_add:
+      - IPC_LOCK                  # Vault'un hafızayı kilitlemesi için gereken Linux izni
+
+volumes:
+  postgres_data:                  # Veritabanı dosyalarının saklanacağı sanal disk

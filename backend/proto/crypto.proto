@@ -1,0 +1,33 @@
+syntax = "proto3";
+package crypto;
+
+//Go tarafında kodlar nereye üretilsin ?
+option go_package = "./proto";
+
+// Servis tanımı (Garsonun yapabilecegi işler)
+service CryptoService{
+    // 1. Fonksiyon: istenen coinlerin son fiyatlarını getirir
+    rpc GetLatestPrices (PriceRequest) returns (PriceResponse);
+}
+
+// İstek Mesajı (Müşteri ne gönderiyor ?)
+message PriceRequest{
+    // Hangi coinleri istiyoruz ? (boş gönderilirse hepsi gelir)
+    // repeated = Liste(Array) demektir.
+    repeated string symbols = 1;
+}
+
+// Cevap Mesajı (Garson ne getiriyor)
+message PriceResponse{
+    repeated CryptoData data = 1;
+}
+
+// Veri Modeli (Tabağın içindeki yemek)
+message CryptoData{
+    string symbol = 1;
+    string exchange = 2;
+    double price =3;
+    string timestamp = 4;
+}
+
+

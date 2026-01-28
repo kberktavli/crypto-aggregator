@@ -1,0 +1,34 @@
+my-crypto-project/
+├── backend/                  <-- Tüm Go kodlarımız burada
+│   ├── cmd/
+│   │   └── api/
+│   │       └── main.go       <-- Uygulamanın "Kontak Anahtarı" (Başlangıç noktası)
+│   ├── internal/             <-- Dışarıdan import edilemeyen, projeye özel kodlar
+│   │   ├── config/           <-- Ayarlar ve HashiCorp Vault bağlantısı
+│   │   ├── models/           <-- Veritabanı tablolarının Go karşılıkları (Structs)
+│   │   ├── repository/       <-- Sadece Veritabanı ile konuşan katman (SQL işleri)
+│   │   ├── service/          <-- İş mantığı (CCXT burada çalışacak, hesaplamalar burada)
+│   │   └── delivery/         <-- Dış dünyaya açılan kapılar
+│   │       ├── http/         <-- GoFiber kodları (REST API)
+│   │       └── grpc/         <-- gRPC kodları
+│   └── proto/                <-- .proto dosyaları (gRPC kontratları)
+│
+└── frontend/
+        ├── app/               <-- Next.js 13+ ile gelen yeni yapı
+        │   ├── page.tsx       <-- Anasayfa
+        │   └── dashboard/     <-- Dashboard sayfası
+        ├── components/        <-- Buton, Tablo gibi tekrar eden parçalar
+        ├── lib/               <-- API isteklerini attığımız yer (GoFiber'a buradan gideceğiz)
+        └── package.json
+
+
+
+Hexagonal Architecture (Handler, Service, Repo ayrımı).
+
+Microservices Pattern (gRPC kullanımı).
+
+API Gateway (GoFiber ile istekleri karşılama).
+
+Concurrency (Arka planda veri toplayan Worker).
+
+Modern Frontend (Next.js & Tailwind).

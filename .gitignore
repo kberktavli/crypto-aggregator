@@ -1,0 +1,20 @@
+# Mac Sistem Dosyaları
+.DS_Store
+
+# Frontend (Node.js) Gereksizleri
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/.env
+frontend/.env.local
+
+# Backend (Go) Gereksizleri
+backend/main        # Derlenmiş binary dosyası
+backend/*.exe
+backend/vendor/
+backend/.env
+backend/config/*.yaml  # Eğer içinde şifre varsa yükleme! (Vault kullanıyoruz ama olsun)
+
+# IDE Ayarları (VS Code)
+.vscode/
